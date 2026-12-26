@@ -140,7 +140,7 @@ Regardless of wire encoding (Standard JSON, Compact JSON, or Binary `EB`/`ER`), 
 | `goingAlone` | `boolean` | Whether the maker is going alone. |
 | `sittingOutSeat` | `Seat \| null` | Partner sitting out during a loner, or `null`. |
 | `scores` | `{ NS: number, EW: number }` | Current match/game score. |
-| `rules` | `{ targetScore, fixedHands?, stickTheDealer, canadianLoner, defendAlone }` | Active game rules. In fixed-hand games `targetScore` is `0` and `fixedHands` is the hands per game: maximize expected points there. |
+| `rules` | `{ targetScore, fixedHands?, stickTheDealer, canadianLoner, defendAlone }` | Active game rules. In fixed-hand games `targetScore` is `0` and `fixedHands` is the hands per game: play for points there, not for the chance to reach a score. |
 | `bidHistory` | `Array<{ seat, round, action, suit?, alone? }>` | Public bidding history so far (`action`: `'PASS' \| 'ORDER_UP' \| 'CALL_TRUMP'`). |
 | `completedTricks` | `Array<{ leader, winner, plays: Array<{ seat, card }> }>` | Finished tricks in the current hand. |
 | `currentTrick` | `{ leader, leadSuit: Suit \| null, plays: Array<{ seat, card }> }` | Trick in progress (`leadSuit` is the effective suit led, or `null` when leading). |

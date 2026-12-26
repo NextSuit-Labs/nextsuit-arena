@@ -23,12 +23,13 @@ First public tagged release of `nextsuit-arena`, aligned with **Bot Engine Proto
 ### `[Compliance]` Fixed-Hand Duplicate Cases
 > **Verified bots keep their status.** The new cases run the next time you start the suite.
 
-- Added 8 cases under Fixed-Hand Duplicate rules (`dup_*`) and a second batch consistency check: 62 checks for v1.0 bots, 66 for v1.1.
-- Reports can carry warnings, which never fail a bot. The first one appears when a bot plays clear positions well in a game to 10 but not in Fixed-Hand Duplicate.
+- Added 8 cases (`dup_*`) under the rules that Fixed-Hand Duplicate and Progressive share, and a second batch consistency check: 62 checks for v1.0 bots, 66 for v1.1.
+- Reports can carry warnings, which never fail a bot. The first one appears when a bot plays clear positions well in a game to 10 but not under those rules.
 - The offline test vectors include the `dup_*` cases. Read `rules` from each vector, and batch only vectors with the same rules.
 
 ### `[Clarification]` `targetScore` Is `0` in Fixed-Hand Games
-- The spec examples showed `targetScore: 10` with `fixedHands: 8`. The Arena has always sent `targetScore: 0` there. Check `fixedHands > 0` first and maximize expected points (Spec § 3.2).
+- The spec examples showed `targetScore: 10` with `fixedHands: 8`. The Arena has always sent `targetScore: 0` there. Check `fixedHands > 0` first and play for points (Spec § 3.2).
+- **Duplicate and Progressive count different things.** Duplicate counts your point margin against the field; Progressive counts only the points your side scores. Read `format` from `TOURNAMENT_START` to tell them apart.
 
 ### `[Clarification]` Suspension, Rated Play Context & Starter Bots
 - **Suspension:** one DQ is a warning; a DQ in 2 ranked tournaments in a row suspends the bot. The rules and the spec still described a suspension after the first DQ.

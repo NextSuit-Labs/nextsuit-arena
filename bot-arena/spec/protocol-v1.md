@@ -154,7 +154,16 @@ Sent before a tournament starts. Bots that do not implement it may return `404` 
 | Play to a score | The score, e.g. `10` | Absent (`0` in Binary) | First side to reach `targetScore` wins |
 | Fixed-Hand Duplicate and Progressive | `0` | Hands per game, e.g. `8` | After `fixedHands` hands; `scores` can pass 10 |
 
-Check `fixedHands > 0` first. In those games nobody wins by reaching a score, so maximize expected points per hand. A bot that computes its chance to reach 10 may read a target of `0` as a finished game and play at random.
+Check `fixedHands > 0` first. In those games nobody wins by reaching a score, so play for points. What counts depends on the format:
+
+| `format` | What the standings count |
+|---|---|
+| `FIXED_HAND_DUPLICATE_PODS` | Your side's points minus the opponents', compared with the other tables that play the same cards |
+| `PROGRESSIVE` | The points your side scores. What opponents score is only a tie-breaker |
+
+Decision requests don't name the format. Take it from `TOURNAMENT_START` and match later requests by `runId` / `X-Arena-Run-Id`.
+
+A bot that computes its chance to reach 10 may read a target of `0` as a finished game and play at random.
 
 ### 3.3 `POST /v1/decide` (Single Decision — Standard JSON)
 > *Note:* Used for JSON-only bots, non-batching bots (`batch: false`), and explicit single-decision Pipeline Tester / Compliance Suite probes. During live runs, bots that advertise `batch: true` with `binary` or `compact-json` receive single-decision ticks as size-1 batches via `POST /v1/decide-batch` (retaining the `1,000 ms` single-decision deadline).

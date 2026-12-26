@@ -19,7 +19,7 @@ For exact schemas and headers, see [protocol-v1.md](../spec/protocol-v1.md).
 | **Unsupported rulesets** | Accepts tournament blindly, then makes illegal moves or forfeits mid-run | Checks `payload.rules` at `/v1/tournament-start` and returns `403` / `503` cleanly before Hand 1 |
 | **Model / weight selection** | Single hardcoded policy for all divisions | Selects division/rule-specific weights (`std_10_individual`, `fixedHands`, `canadianLoner`, `defendAlone`) once at start |
 | **Concurrent runs / divisions** | Single global `currentRun` overwritten when two events overlap | Bounded `Map<runId, RunSession>` keyed by `X-Arena-Run-Id` keeps budgets, rules, and telemetry isolated |
-| **Fixed-hand games** | Reads `targetScore: 0` as a finished game | Checks `fixedHands` first (`fh` in Compact JSON) and maximizes expected points |
+| **Fixed-hand games** | Reads `targetScore: 0` as a finished game | Checks `fixedHands` first (`fh` in Compact JSON) and plays for point margin (Duplicate) or points scored (Progressive), using `run.format` |
 | **Game-end logging & auditing** | Logs isolated `gameId`s without tournament context | Tags `/v1/game-end` snapshots with `runId`, `division`, `format`, and `seedCommitment` |
 
 ---
