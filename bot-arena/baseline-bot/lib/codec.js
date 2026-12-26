@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Bot Arena Protocol v1.0 wire codecs:
+ * Bot Arena Protocol v1.0 & v1.1 wire codecs:
  *   - Tier 1: Standard JSON
  *   - Tier 2: Compact JSON (short keys + integer card IDs 0..23)
  *   - Tier 3: Ultra-Compact Binary ("EB" request / "ER" response)

@@ -3,6 +3,32 @@
 > **Status:**
 > - **Protocol `1.0`:** Live in production across HTTP (`server_http`) and WebSocket (`client_ws`).
 > - **Protocol `1.1`:** Backwards-compatible extension adding `lastHand` summaries and optional `/v1/game-end` callbacks.
+> - **New to NextSuit Arena?** You only need `GET /v1/health` + `POST /v1/decide` (plain JSON) + HMAC verification to pass Compliance. Start with the [Minimum Viable Bot Quickstart (Python, TypeScript, Rust)](../docs/quickstart-mvb.md), then return here when adding batching, Compact JSON, or Binary `EB`/`ER`.
+
+## Table of Contents
+
+- [1. Transport Modes & Authentication](#1-transport-modes--authentication)
+  - [1.1 Server HTTP (`connectionMode: "server_http"`)](#11-server-http-connectionmode-server_http)
+  - [1.2 WebSocket (`connectionMode: "client_ws"`)](#12-websocket-connectionmode-client_ws)
+- [2. Canonical Enums & Card ID Table](#2-canonical-enums--card-id-table)
+- [3. Protocol v1.0 — Full Schema Reference](#3-protocol-v10--full-schema-reference)
+  - [3.1 `GET /v1/health` (Liveness & Capability Negotiation)](#31-get-v1health-liveness--capability-negotiation)
+  - [3.2 `POST /v1/tournament-start` (Optional Pre-Flight Handshake)](#32-post-v1tournament-start-optional-pre-flight-handshake)
+  - [3.3 `POST /v1/decide` (Single Decision — Standard JSON)](#33-post-v1decide-single-decision--standard-json)
+  - [3.4 `POST /v1/decide-batch` — Tier 1 (Standard JSON)](#34-post-v1decide-batch--tier-1-standard-json)
+  - [3.5 `POST /v1/decide-batch` — Tier 2 (Compact JSON)](#35-post-v1decide-batch--tier-2-compact-json)
+  - [3.6 `POST /v1/decide-batch` — Tier 3 (Binary `EB` / `ER` Wire Format, v1.0)](#36-post-v1decide-batch--tier-3-binary-eb--er-wire-format-v10)
+  - [3.7 Timeouts, Violations & Violation Decay](#37-timeouts-violations--violation-decay)
+- [4. Protocol v1.1 Additions (Backwards-Compatible Opt-In)](#4-protocol-v11-additions-backwards-compatible-opt-in)
+  - [4.1 `/v1/health` Additions](#41-v1health-additions)
+  - [4.2 `DecisionRequest.lastHand` (JSON Addition)](#42-decisionrequestlasthand-json-addition)
+  - [4.3 Compact JSON Addition (`lh`)](#43-compact-json-addition-lh)
+  - [4.4 Binary `EB` v2 Addition (`WIRE_VERSION = 0x02`)](#44-binary-eb-v2-addition-wire_version--0x02)
+  - [4.5 Optional `POST /v1/game-end` Callback (Final Hand Delivery)](#45-optional-post-v1game-end-callback-final-hand-delivery)
+- [5. Bot → Arena Management APIs](#5-bot--arena-management-apis)
+  - [5.1 `POST /api/bot-arena/bots/:id/self-pause` (Programmatic Self-Pause / Resume)](#51-post-apibot-arenabotsidself-pause-programmatic-self-pause--resume)
+  - [5.2 `POST /api/bot-arena/bots/:id/self-violations` (Programmatic Self-Violations Lookup)](#52-post-apibot-arenabotsidself-violations-programmatic-self-violations-lookup)
+- [6. Summary Diff: v1.0 vs v1.1](#6-summary-diff-v10-vs-v11)
 
 ---
 
@@ -59,6 +85,7 @@ Your bot connects outbound to `wss://arena.nextsuit.org/ws/bot` (natively or via
 - **Binary Frame (Arena → Bot, `decide_batch` with `binary` encoding):**
   - **v1 (default / legacy bridges):** `[0..3] corrId (uint32 BE)` | `[4..5] timeoutMs (uint16 BE)` | `[6..] EB Binary Batch Request`
   - **v2 / v3 (opt-in via `X-Arena-Bridge-Version: 2` or `3` on WS upgrade, used by `nextsuit-bridge.cjs` v2+):** `[0..3] corrId (uint32 BE)` | `[4..5] timeoutMs (uint16 BE)` | `[6] flags (bit0=hasPrevTiming, bit1=prevTimedOut)` | `[7..8] prevSurplusMs (int16 BE)` | `[9..10] prevBudgetMs (uint16 BE)` | `[11..] EB Binary Batch Request`
+  - *(Note: Raw binary WS frames do not carry a `runId` header field—even through `nextsuit-bridge.cjs`. Binary `client_ws` bots should keep `latestRunId` from `TOURNAMENT_START` as a fallback and always trust the `EB` header's `ruleFlags`/`targetScore`/`fixedHands` for per-batch legality.)*
 - **Binary Frame (Bot → Arena):**
   `[0..3] corrId (uint32 BE)` | `[4..5] statusCode (uint16 BE, e.g. 200)` | `[6..] ER Binary Batch Response` *(or UTF-8 error text when `statusCode !== 200`)*
 - **Compression (`permessage-deflate`, RFC 7692):** `/ws/bot` supports optional `permessage-deflate` negotiation (`serverNoContextTakeover: false`, `clientNoContextTakeover: true`, `threshold: 256 B`). `nextsuit-bridge.cjs` **v3** negotiates it automatically with a 4 MB inflate-bomb cap (`1009`), cutting JSON tunnel payloads by 93–97% with zero bot code changes. Legacy v1/v2 bridges and native WS clients that do not send `Sec-WebSocket-Extensions` continue receiving uncompressed frames.
@@ -265,6 +292,12 @@ A bot that computes its chance to reach 10 may read a target of `0` as a finishe
 
 *(Note: **Trick 5**—the final card in every active hand—is auto-played by the Arena without querying bots; **Tricks 1–4** are always queried, even for single-card forced follows, to avoid timing side-channels.)*
 
+**Euchre Legality Notes (required when `omitLegalActions: true` or Binary `EB`):**
+- **Clockwise seat order:** `N → E → S → W → N` (`N`/`S` vs `E`/`W`). Left of dealer bids first and leads Trick 1 (if sitting out on a loner, the next active seat clockwise leads).
+- **Left Bower effective suit:** The Jack of the same-color partner suit belongs to **trump**, not its printed suit (`Js ↔ Jc`, `Jh ↔ Jd`). When trump is led, you must follow with the Left Bower if you hold no other trump; when the Left Bower's printed suit is led, you must *not* treat it as that suit.
+- **Stick the Dealer (`stickTheDealer: true`):** In `BID_ROUND_2`, the dealer cannot `PASS` and must `CALL_TRUMP` in one of the 3 non-upcard suits.
+- **Canadian Loner (`canadianLoner: true`):** In `BID_ROUND_1`, ordering up your own partner (the dealer) forces `alone: true`; `{ "type": "ORDER_UP", "alone": false }` is illegal.
+
 ### 3.4 `POST /v1/decide-batch` — Tier 1 (Standard JSON)
 Header: `X-Arena-Encoding: json` (optional `Content-Encoding: gzip`, `X-Arena-Run-Id`).
 - **Request:** `{ protocolVersion: "1.0", batchId: string, rules: EuchreRules, decisions: Array<Omit<DecisionRequest, 'protocolVersion' | 'rules'>> }`
@@ -341,7 +374,7 @@ Headers: `Content-Type: application/octet-stream`, `X-Arena-Encoding: binary` (o
 | Offset | Size | Field | Bit Layout (MSB → LSB) |
 |---:|---:|---|---|
 | `0..1` | 2 B | `reqIndex` | `uint16 BE` (`0..count-1`, echoed in `ER`) |
-| `2..5` | 4 B | `gameId` | `uint32 BE` (opaque per-`(game, seat)` ID, formats as `g_<8-hex>`) |
+| `2..5` | 4 B | `gameId` | `uint32 BE` (opaque per-`(game, seat)` ID; format as lowercase zero-padded 8-hex `g_<8-hex>`, e.g. `g_000012ab`, to match `/v1/game-end`) |
 | `6` | 1 B | `handNumber` | `uint8` (`1..255`) |
 | `7` | 1 B | `ownDiscard` | `uint8` (`0..23`, or `0xff` = none/hidden) |
 | `8` | 1 B | `meta1` | `decisionType:2 \| seat:2 \| dealer:2 \| goingAlone:1 \| hasTrump:1` |
@@ -374,74 +407,12 @@ Headers: `Content-Type: application/octet-stream`, `X-Arena-Encoding: binary` (o
 
 ---
 
-### 3.8 `POST /api/bot-arena/bots/:id/self-pause` (Programmatic Self-Pause / Resume)
-
-Allows a bot process or deployment script to pause and resume its own bot using its existing `hmacSecret` (no browser JWT or admin key required). Works for both `server_http` and `client_ws` tunnel bots.
-
-#### Authentication Headers
-| Header | Required | Value |
-|---|:---:|---|
-| `Content-Type` | Yes | `application/json` |
-| `X-Arena-Timestamp` | Yes | Unix epoch seconds (must be within `±60s` of Arena server time) |
-| `X-Arena-Signature` | Yes | `sha256=<hex>` HMAC-SHA256 using the bot's `hmacSecret` over `${timestamp}.${rawBody}` |
-
-Requests are checked against a bounded replay cache (`65s` TTL); duplicate `(botId, timestamp, signature)` tuples are rejected with `401`. Rotating the bot's `hmacSecret` immediately invalidates prior credentials.
-
-#### Request Body
-```json
-{
-  "paused": true,
-  "reason": "Scheduled maintenance",
-  "force": false
-}
-```
-- `paused` (`boolean`, **required**): `true` pauses the bot (saves `previousStatus`, disconnects any active `/ws/bot` tunnel with close code `4002`); `false` restores `previousStatus` (never restoring `paused` or `suspended`).
-- `reason` (`string`, optional): Sanitized and truncated to `120` chars; included in the WebSocket disconnect reason when pausing a `client_ws` bot.
-- `force` (`boolean`, optional, default `false`): When `false`, pausing while competing in an active official run returns `409 Conflict`. Pass `true` to force an immediate pause.
-
-#### Responses
-| Status | Meaning |
-|---:|---|
-| `200 OK` | `{ "success": true, "bot": { ... } }` (public bot fields only; `endpointUrl` and `hmacSecret` are omitted). Idempotent when already paused. |
-| `400 Bad Request` | Missing/non-boolean `paused`, or target is a built-in/champion bot. |
-| `401 Unauthorized` | Missing, invalid, expired (`> 60s` skew), or replayed HMAC signature. |
-| `403 Forbidden` | Bot has no `hmacSecret`, or bot is currently `suspended` (admin suspensions cannot be lifted or modified by self-pause). |
-| `404 Not Found` | Bot ID does not exist. |
-| `409 Conflict` | Bot is competing in an active official run and `force` is not `true` (`activeRunId`, `activeRunName` included). |
-
-### 3.9 `POST /api/bot-arena/bots/:id/self-violations` (Programmatic Self-Violations Lookup)
-
-Bots and monitoring scripts can retrieve a bot's own recent violations (timeouts, late replies, HTTP/WS errors, illegal moves, circuit-breaker benches, recovery re-entries, DQs) plus its DQ streak metadata using the **exact same HMAC-SHA256 signing scheme** as § 3.8 (`X-Arena-Timestamp` ±`60s`, `X-Arena-Signature: sha256=<hex>` over `${timestamp}.${rawBody}`, `65s` bounded replay protection).
-
-#### Request Body (JSON, all fields optional)
-```json
-{
-  "runId": "run_abc123",
-  "limit": 50,
-  "since": "2026-12-22T00:00:00.000Z"
-}
-```
-- `runId` (`string`, optional): Filter results to a single run ID (max 100 chars).
-- `limit` (`integer`, optional, default `50`): Number of most-recent violations to return (`1`–`250`).
-- `since` (`string`, optional): ISO timestamp; returns only rows with `createdAt >= since`.
-
-#### Responses
-| Status | Meaning |
-|---:|---|
-| `200 OK` | `{ "success": true, "botId": "...", "status": "active", "consecutiveTournamentDqs": 0, "lastDqRunId": null, "count": 0, "violations": [ ... ] }`. **Suspended bots are intentionally allowed** (`200`) so owners can diagnose why a bot was suspended. |
-| `400 Bad Request` | Invalid `runId`, `limit`, or `since`, or target is a built-in/champion bot. |
-| `401 Unauthorized` | Missing, invalid, expired (`> 60s` skew), or replayed HMAC signature. |
-| `403 Forbidden` | Bot has no `hmacSecret`. |
-| `404 Not Found` | Bot ID does not exist. |
-| `429 Too Many Requests` | Rate-limited (`10` requests per minute per `botId`, layered on top of the global `180/min` per-IP baseline). |
-
----
-
 ## 4. Protocol v1.1 Additions (Backwards-Compatible Opt-In)
 
 Protocol `1.1` is **strictly additive and opt-in**:
 - Bots returning `protocolVersion: "1.0"` continue receiving exact v1.0 frames (`EB` `wireVersion = 0x01`, no `lastHand` / `lh` fields).
 - Bots returning `protocolVersion: "1.1"` (or `capabilities.lastHandSummary: true`) opt into `lastHand` delivery.
+- Accept either `"1.0"` or `"1.1"` in request `protocolVersion` / Compact `v` fields, and branch on field presence (`lastHand` / `lh`) or Binary `EB` `wireVersion` (`0x01` vs `0x02`).
 
 ### 4.1 `/v1/health` Additions
 ```json
@@ -568,7 +539,81 @@ Response: `200 OK` `{ "ok": true }`.
 
 ---
 
-## 5. Summary Diff: v1.0 vs v1.1
+## 5. Bot → Arena Management APIs
+
+Unlike § 3–§ 4 (where the Arena calls your bot), the endpoints below are called **by your bot or deploy/monitoring scripts** against the Arena API host:
+
+- **Base URL:** `https://arena.nextsuit.org`
+- **Authentication:** Bot HMAC-SHA256 using your existing `ARENA_HMAC_SECRET` (no browser JWT or admin key required). Works for both `server_http` and `client_ws` tunnel bots.
+
+### 5.1 `POST /api/bot-arena/bots/:id/self-pause` (Programmatic Self-Pause / Resume)
+
+Full URL: `POST https://arena.nextsuit.org/api/bot-arena/bots/:id/self-pause`
+
+Allows a bot process or deployment script to pause and resume its own bot using its existing `hmacSecret`.
+
+#### Authentication Headers
+| Header | Required | Value |
+|---|:---:|---|
+| `Content-Type` | Yes | `application/json` |
+| `X-Arena-Timestamp` | Yes | Unix epoch seconds (must be within `±60s` of Arena server time) |
+| `X-Arena-Signature` | Yes | `sha256=<hex>` HMAC-SHA256 using the bot's `hmacSecret` over `${timestamp}.${rawBody}` |
+
+Requests are checked against a bounded replay cache (`65s` TTL); duplicate `(botId, timestamp, signature)` tuples are rejected with `401`. Rotating the bot's `hmacSecret` immediately invalidates prior credentials.
+
+#### Request Body
+```json
+{
+  "paused": true,
+  "reason": "Scheduled maintenance",
+  "force": false
+}
+```
+- `paused` (`boolean`, **required**): `true` pauses the bot (saves `previousStatus`, disconnects any active `/ws/bot` tunnel with close code `4002`); `false` restores `previousStatus` (never restoring `paused` or `suspended`).
+- `reason` (`string`, optional): Sanitized and truncated to `120` chars; included in the WebSocket disconnect reason when pausing a `client_ws` bot.
+- `force` (`boolean`, optional, default `false`): When `false`, pausing while competing in an active official run returns `409 Conflict`. Pass `true` to force an immediate pause.
+
+#### Responses
+| Status | Meaning |
+|---:|---|
+| `200 OK` | `{ "success": true, "bot": { ... } }` (public bot fields only; `endpointUrl` and `hmacSecret` are omitted). Idempotent when already paused. |
+| `400 Bad Request` | Missing/non-boolean `paused`, or target is a built-in/champion bot. |
+| `401 Unauthorized` | Missing, invalid, expired (`> 60s` skew), or replayed HMAC signature. |
+| `403 Forbidden` | Bot has no `hmacSecret`, or bot is currently `suspended` (admin suspensions cannot be lifted or modified by self-pause). |
+| `404 Not Found` | Bot ID does not exist. |
+| `409 Conflict` | Bot is competing in an active official run and `force` is not `true` (`activeRunId`, `activeRunName` included). |
+
+### 5.2 `POST /api/bot-arena/bots/:id/self-violations` (Programmatic Self-Violations Lookup)
+
+Full URL: `POST https://arena.nextsuit.org/api/bot-arena/bots/:id/self-violations`
+
+Bots and monitoring scripts can retrieve a bot's own recent violations (timeouts, late replies, HTTP/WS errors, illegal moves, circuit-breaker benches, recovery re-entries, DQs) plus its DQ streak metadata using the **exact same HMAC-SHA256 signing scheme** as § 5.1 (`X-Arena-Timestamp` ±`60s`, `X-Arena-Signature: sha256=<hex>` over `${timestamp}.${rawBody}`, `65s` bounded replay protection).
+
+#### Request Body (JSON, all fields optional)
+```json
+{
+  "runId": "run_abc123",
+  "limit": 50,
+  "since": "2026-12-22T00:00:00.000Z"
+}
+```
+- `runId` (`string`, optional): Filter results to a single run ID (max 100 chars).
+- `limit` (`integer`, optional, default `50`): Number of most-recent violations to return (`1`–`250`).
+- `since` (`string`, optional): ISO timestamp; returns only rows with `createdAt >= since`.
+
+#### Responses
+| Status | Meaning |
+|---:|---|
+| `200 OK` | `{ "success": true, "botId": "...", "status": "active", "consecutiveTournamentDqs": 0, "lastDqRunId": null, "count": 0, "violations": [ ... ] }`. **Suspended bots are intentionally allowed** (`200`) so owners can diagnose why a bot was suspended. |
+| `400 Bad Request` | Invalid `runId`, `limit`, or `since`, or target is a built-in/champion bot. |
+| `401 Unauthorized` | Missing, invalid, expired (`> 60s` skew), or replayed HMAC signature. |
+| `403 Forbidden` | Bot has no `hmacSecret`. |
+| `404 Not Found` | Bot ID does not exist. |
+| `429 Too Many Requests` | Rate-limited (`10` requests per minute per `botId`, layered on top of the global `180/min` per-IP baseline). |
+
+---
+
+## 6. Summary Diff: v1.0 vs v1.1
 
 | Area | Protocol v1.0 | Protocol v1.1 |
 |---|---|---|

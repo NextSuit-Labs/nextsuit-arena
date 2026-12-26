@@ -24,11 +24,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nextsuitlabs/nextsuit-arena.git",
+    "url": "git+https://github.com/NextSuit-Labs/nextsuit-arena.git",
     "directory": "bot-arena/baseline-bot"
   },
-  "homepage": "https://github.com/nextsuitlabs/nextsuit-arena#readme",
+  "homepage": "https://github.com/NextSuit-Labs/nextsuit-arena#readme",
   "bugs": {
-    "url": "https://github.com/nextsuitlabs/nextsuit-arena/issues"
+    "url": "https://github.com/NextSuit-Labs/nextsuit-arena/issues"
   }
 }

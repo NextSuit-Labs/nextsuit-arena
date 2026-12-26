@@ -216,7 +216,7 @@ When executing a decision, combine per-request `decision.rules` with `run.rules`
      fixedHands: decision.rules?.fixedHands ?? context.run?.rules?.fixedHands ?? 0,
    };
    ```
-3. **Division / format strategy selection:** Use `context.run?.division` (e.g., `"std_10_individual"`) and `context.run?.format` (e.g., `"FIXED_HAND_DUPLICATE_PODS"`, `"PROGRESSIVE_PODS"`, `"ROUND_ROBIN_10"`) to pick the appropriate policy or risk profile (for instance, maximizing point differential in duplicate/progressive formats vs. win probability in 10-point games).
+3. **Division / format strategy selection:** Use `context.run?.division` (e.g., `"std_10_individual"`) and `context.run?.format` (e.g., `"FIXED_HAND_DUPLICATE_PODS"`, `"PROGRESSIVE"`, `"ROUND_ROBIN_10"`) to pick the appropriate policy or risk profile (for instance, maximizing point differential in duplicate/progressive formats vs. win probability in 10-point games).
 
 ---
 

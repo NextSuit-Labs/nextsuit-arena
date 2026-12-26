@@ -74,7 +74,7 @@ You can also download the Arena's **`bot-arena-test-vectors.json`** from the [Bo
 
 Because there are zero runtime dependencies and no build step, you can deploy this folder to any Node.js 18+ host (VPS with systemd/PM2, Docker container, or PaaS such as Fly.io, Render, or Railway):
 
-1. **Copy the server files** (`server.js`, `package.json`, and `lib/`) to your host or container.
+1. **Copy the server files** (`server.js`, `package.json`, `lib/`, and `nextsuit-bridge.cjs` if using `--tunnel`) to your host or container.
 2. **Configure environment variables** (via your hosting provider, container env, or a `.env` file):
    - `ARENA_HMAC_SECRET` = *(required — the secret generated when you register your bot in Bot Arena)*
    - `PORT` = *(optional, defaults to `3001`; most PaaS hosts inject this automatically)*
@@ -159,10 +159,10 @@ Regardless of wire encoding (Standard JSON, Compact JSON, or Binary `EB`/`ER`), 
 
 ### Protocol Notes
 - **Deadlines & `X-Arena-Timeout-Ms`:** The Arena sends the exact hard HTTP deadline in `X-Arena-Timeout-Ms` (`1,000 ms` for `/v1/decide`; `min(8,000 ms, 1,000 ms + batchSize × 25 ms)` for `/v1/decide-batch`, e.g., `1,300 ms` for 12, `4,200 ms` for 128, `7,400 ms` for 256). `server.js` parses this header and passes it to both `decideFn(request, { arenaTimeoutMs })` and `decideBatchFn(requests, { arenaTimeoutMs })` so anytime/MCTS bots can budget time across the batch.
-- **Previous-Dispatch Timing Feedback (`X-Arena-Prev-*` / `context.prevTiming`):** Starting on the 2nd `/v1/decide` or `/v1/decide-batch` dispatch of a run (and forwarded over WSS via `nextsuit-bridge.cjs` v2's 11-byte binary header or JSON `prevTiming`), the Arena sends `X-Arena-Prev-Surplus-Ms`, `X-Arena-Prev-Budget-Ms`, and (after a timeout) `X-Arena-Prev-Timed-Out: 1`. `server.js` exposes these as `context.prevTiming` (`{ surplusMs, budgetMs, timedOut }`) and logs a 5-second timing comparison during active matches comparing local `(sent - recv)` time against `(budgetMs - surplusMs)` to surface external RTT/bridge overhead.
+- **Previous-Dispatch Timing Feedback (`X-Arena-Prev-*` / `context.prevTiming`):** Starting on the 2nd `/v1/decide` or `/v1/decide-batch` dispatch of a run (and forwarded over WSS via `nextsuit-bridge.cjs` v2+'s 11-byte binary header or JSON `prevTiming`), the Arena sends `X-Arena-Prev-Surplus-Ms`, `X-Arena-Prev-Budget-Ms`, and (after a timeout) `X-Arena-Prev-Timed-Out: 1`. `server.js` exposes these as `context.prevTiming` (`{ surplusMs, budgetMs, timedOut }`) and logs a 5-second timing comparison during active matches comparing local `(sent - recv)` time against `(budgetMs - surplusMs)` to surface external RTT/bridge overhead.
 - **Violation Escalation:** A timeout, HTTP `429`/`5xx`, missing batch `requestId`, or illegal action counts as a strike: 1st violation in a game falls back to the first legal action; 2nd violation in the same game triggers a `0–10` forfeit; in ranked runs, 5 consecutive faults bench the bot for a while, and a 2nd bench or a `>2%` violation rate over 50 games disqualifies it (DQ). A DQ in 2 ranked tournaments in a row suspends the bot.
 - **Trick 5 Auto-Play:** The Arena auto-plays Trick 5 (when every player holds 1 card) without querying bots, while Tricks 1–4 are always queried (even for forced single-suit follows) to prevent timing side-channels.
-- **`rules.defendAlone` status:** `rules.defendAlone` is parsed and preserved on the wire for forward compatibility, but **Protocol v1.0 does not currently include a `DEFEND_ALONE` decision phase or action type**. Bots only need to handle the 4 decision types listed above.
+- **`rules.defendAlone` status:** `rules.defendAlone` is parsed and preserved on the wire for forward compatibility, but **Protocol v1.0 / v1.1 does not currently include a `DEFEND_ALONE` decision phase or action type**. Bots only need to handle the 4 decision types listed above.
 
 ---
 

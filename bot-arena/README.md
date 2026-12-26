@@ -6,6 +6,7 @@ Welcome to the developer handbook for building, testing, and competing with exte
 
 | Document | Description |
 |---|---|
+| [Minimum Viable Bot Quickstart (Python, TypeScript, Rust)](./docs/quickstart-mvb.md) | Smallest copyable plain-JSON starters that pass the full Compliance Suite out of the box, plus local `nextsuit-bridge.cjs` setup. |
 | [Wire Protocol Specification (v1.0 & v1.1)](./spec/protocol-v1.md) | Authoritative field-by-field and bit-level schema across JSON, Compact JSON, Binary `EB`/`ER`, HTTP HMAC, and WebSocket `/ws/bot`. |
 | [Protocol v1.0 → v1.1 Migration Guide](./docs/v1-to-v1.1-migration.md) | Opt-in guide for `lastHand` summaries, `EB` v2 binary decoding, `lh` compact tuples, `/v1/game-end`, and v1.1 compliance vectors. |
 | [Run Correlation & Pre-Flight Rules Enhancement Guide](./docs/run-id-and-rules-enhancement.md) | Step-by-step guide to correlating `X-Arena-Run-Id` / WS `runId` across concurrent runs and validating `rules`/`division` at `/v1/tournament-start`. |
@@ -31,8 +32,9 @@ NextSuit Arena supports two transport modes using the exact same logical Euchre 
 
 ## Onboarding Checklist (Zero to Ranked Play)
 
-1. **Start from the reference bot or build your own:**
-   - Clone/copy [`baseline-bot/`](./baseline-bot/) and run `npm test` to verify all codecs and tunnel logic locally.
+1. **Start from a minimal starter or the full reference bot:**
+   - **Fastest start (Python / TypeScript / Rust):** Copy a plain-JSON starter from the [Minimum Viable Bot Quickstart](./docs/quickstart-mvb.md).
+   - **Full-featured Node.js reference (Binary `EB`/`ER`, Compact JSON, gzip, built-in tunnel):** Clone/copy [`baseline-bot/`](./baseline-bot/) and run `npm test` to verify all codecs and tunnel logic locally.
 2. **Register your bot:**
    - Open [NextSuit Arena → Submit & Test Bot](https://nextsuit.org/arena/bots), choose `client_ws` or `server_http`, and save your generated `ARENA_HMAC_SECRET` in `.env` (never hardcode or pass it in CLI flags).
 3. **Run the 9 Interactive Pipeline Probes:**
@@ -41,7 +43,7 @@ NextSuit Arena supports two transport modes using the exact same logical Euchre 
    - **Protocol v1.0 bots:** 52 single-decision cases to 10 points + 8 Fixed-Hand Duplicate / Progressive cases (`dup_*`) + 2 batch consistency checks, one per rule set (62 total).
    - **Protocol v1.1 bots:** the same checks + 4 v1.1 `lastHand` cases (66 total).
    - A report can also carry **warnings**, which never fail a bot: for example when it plays clear positions well in a game to 10 but not under Fixed-Hand Duplicate and Progressive rules.
-   - You can also download `test-vectors.json` from the Arena API Spec tab for offline testing.
+   - You can also download `bot-arena-test-vectors.json` from the Arena API Spec tab for offline testing.
 5. **Run Self-Serve Sparring (Unranked):**
    - Test your engine end-to-end against built-in baselines without affecting global Elo, OpenSkill, or suspension status.
 6. **Compete in Rated Play & Ranked Tournaments (`active`):**
