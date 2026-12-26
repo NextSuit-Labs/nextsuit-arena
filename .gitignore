@@ -1,0 +1,14 @@
+# Dependencies & OS
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Secrets & local env files (never commit!)
+.env
+.env.local
+.env.*.local
+bot-arena/baseline-bot/.env
+bot-arena/baseline-bot/.env.local
+
+# Persisted local game snapshots
+bot-arena/baseline-bot/data/*.json
