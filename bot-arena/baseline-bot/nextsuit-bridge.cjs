@@ -148,7 +148,7 @@ class MinimalWebSocketClient extends EventEmitter {
       try {
         this._inflater.removeAllListeners();
         this._inflater.destroy();
-      } catch {}
+      } catch { }
       this._inflater = null;
     }
   }
@@ -197,7 +197,7 @@ class MinimalWebSocketClient extends EventEmitter {
       if (this.serverNoContextTakeover) {
         try {
           inflater.destroy();
-        } catch {}
+        } catch { }
       }
     };
 
@@ -432,7 +432,7 @@ class MinimalWebSocketClient extends EventEmitter {
             closePayload.writeUInt16BE(code >= 1000 && code < 5000 ? code : 1000, 0);
             this._writeRaw(encodeClientFrame(0x8, closePayload));
             this.socket.end();
-          } catch {}
+          } catch { }
           this.emit('close', code, reason);
         }
         return;
@@ -500,12 +500,12 @@ class MinimalWebSocketClient extends EventEmitter {
       } catch {
         try {
           this.socket.destroy();
-        } catch {}
+        } catch { }
       }
     } else if (this._req) {
       try {
         this._req.destroy();
-      } catch {}
+      } catch { }
     }
     this.emit('close', code, reason);
   }
@@ -598,7 +598,7 @@ function createLocalHttpForwarder(targetBaseUrl, hmacSecret) {
     });
   }
 
-  const LOCAL_DECIDE_GRACE_MS = 300;
+  const LOCAL_DECIDE_GRACE_MS = 1300;
 
   function buildPrevTimingHeaders(prevTiming) {
     if (!prevTiming || typeof prevTiming !== 'object') return {};
@@ -824,7 +824,7 @@ function startBridge(options) {
       const totalPerDec = totalBytes / wsWindowDecisions;
       metricsLogFn(
         `[NextSuit Bridge] WS bandwidth (last ${wsWindowDecisions} decisions across ${wsWindowFrames} frames, total=${wsTotalDecisions}): ` +
-          `${totalPerDec.toFixed(1)} B/decision (in=${inPerDec.toFixed(1)} B/dec, out=${outPerDec.toFixed(1)} B/dec | ${totalBytes} B total)`
+        `${totalPerDec.toFixed(1)} B/decision (in=${inPerDec.toFixed(1)} B/dec, out=${outPerDec.toFixed(1)} B/dec | ${totalBytes} B total)`
       );
       wsWindowDecisions = 0;
       wsWindowInBytes = 0;
@@ -911,7 +911,7 @@ function startBridge(options) {
       backoffMs = 1000;
       log(
         `Connected to ${wsUrl} as ${botId} -> forwarding to ${targetUrl}` +
-          ` (deflate: ${client.deflateEnabled ? 'on' : 'off'})`
+        ` (deflate: ${client.deflateEnabled ? 'on' : 'off'})`
       );
       if (initialOpenResolve) {
         const r = initialOpenResolve;

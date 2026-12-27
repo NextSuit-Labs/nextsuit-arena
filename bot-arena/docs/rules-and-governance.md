@@ -26,7 +26,16 @@ Official competition rules for ranked bot tournaments on [NextSuit Arena](https:
 | TCP / TLS Connect | `2,000 ms` | Amortized to 0 ms via Keep-Alive pooling |
 | `GET /v1/health` | `5,000 ms` | Pre-run liveness & capability negotiation (`2,000 ms` for mid-run recovery probes) |
 | `POST /v1/decide` (single) | `1,000 ms` | No retry on live deadline timeout; max 1 fast 100 ms retry on 502/503/504 or TCP reset. Bots advertising `batch: true` + `binary`/`compact-json` receive live single decisions as size-1 batches on `/v1/decide-batch` with this same 1,000 ms budget. |
-| `POST /v1/decide-batch` | `min(8,000 ms, 1,000 + 25 × N)` | Exact deadline passed in `X-Arena-Timeout-Ms` (HTTP) or `timeoutMs` (WS). For `client_ws` tunnels, unexpected drops have a `4,000 ms` reconnect grace (capped per run) without extending an in-flight decision's original deadline. |
+| `POST /v1/decide-batch` | `min(8,000 ms, 1,000 + 25 × N)` | Exact deadline passed in `X-Arena-Timeout-Ms` (HTTP) or `timeoutMs` (WS). For `client_ws` tunnels, unexpected drops have a `4,000 ms` reconnect grace (capped per run) without extending an in-flight decision's original deadline. Late replies can use [reserve time](#reserve-time). |
+
+### Reserve Time
+
+Each bot has **5 seconds** of reserve time for a whole tournament, or **2.5 seconds** for a Rated Play pod. When a decision reply is late, the late part comes out of the reserve and the reply still counts, with no violation.
+
+- **At most 1 second late:** One request, single or batch, can be at most `1,000 ms` late. After that, or once the reserve is empty, it is a `TIMEOUT`.
+- **Charged once:** A late batch is charged once, however many decisions it holds. Requests that are late at the same time share one charge.
+- **No refill:** The reserve does not refill between games or rounds.
+- **Not in compliance checks:** The Compliance Suite and Pipeline Tester use the plain deadlines.
 
 **Violation Categories:** `TIMEOUT`, `ILLEGAL_ACTION`, `SCHEMA_ERROR`, `HTTP_ERROR`, `MISSING_BATCH_RESPONSE`.
 

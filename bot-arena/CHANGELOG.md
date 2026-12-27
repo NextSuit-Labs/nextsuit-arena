@@ -10,6 +10,24 @@ Tags:
 
 ---
 
+## 2026-12-26 — Reserve Time for Late Replies
+
+### `[Rules]` Reserve Time
+> **Action required for existing bots:** **None.** Advertised deadlines have not changed, so keep answering within them.
+
+- **Per-run reserve:** Each bot has `5,000 ms` of reserve time for a whole tournament, or `2,500 ms` for a Rated Play pod. When a decision reply is late, the late part comes out of the reserve and the reply still counts, with no violation. The reserve does not refill between games or rounds.
+- **At most `1,000 ms` late:** One request, single or batch, can be up to `1,000 ms` late. After that, or once the reserve is empty, it is a `TIMEOUT` as before.
+- **Charged once:** A late batch is charged once, however many decisions it holds. Requests that are late at the same time share one charge.
+- **Not in compliance checks:** The Compliance Suite and Pipeline Tester have no reserve.
+- See [Competition Rules § 2](./docs/rules-and-governance.md#reserve-time) and Spec § 3.7.
+
+### `[Protocol]` `nextsuit-bridge.cjs` Waits Longer for a Slow Local Bot — *Opt-In via Download*
+> **Action required for existing bots:** **None**, but download the current bridge to use the full reserve second.
+
+- The bridge now waits `1,300 ms` past the advertised deadline for the local bot, up from `300 ms`. Older copies are still covered for network lag.
+
+---
+
 ## [1.1.0] — 2026-12-25 — Initial Public Release (Protocol v1.1)
 
 First public tagged release of `nextsuit-arena`, aligned with **Bot Engine Protocol v1.1** (100% backwards-compatible with v1.0). Includes the full protocol specification, competition rules & governance, migration & run-correlation guides, `nextsuit-bridge.cjs` v3, and the zero-dependency `baseline-bot` starter (`v1.1.0`).
