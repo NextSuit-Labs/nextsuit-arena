@@ -870,7 +870,10 @@ function startBridge(options) {
   let ws = null;
   let stopped = false;
   let reconnectTimer = null;
-  let backoffMs = 1000;
+  // First retry after a drop is quick (~250-375ms) so a brief network blip reconnects well inside
+  // the arena's ~4s reconnect grace; then 500ms, 1s, 2s, 4s ... capped at 15s.
+  const INITIAL_BACKOFF_MS = 250;
+  let backoffMs = INITIAL_BACKOFF_MS;
   let requestsHandled = 0;
   let inFlight = 0;
   let gameEndInFlight = 0;
@@ -885,7 +888,7 @@ function startBridge(options) {
 
   function scheduleReconnect(reason) {
     if (stopped) return;
-    const delay = backoffMs;
+    const delay = Math.round(backoffMs * (1 + Math.random() * 0.5));
     backoffMs = Math.min(15_000, backoffMs * 2);
     warn(`${reason} — reconnecting in ${(delay / 1000).toFixed(1)}s...`);
     reconnectTimer = setTimeout(() => {
@@ -908,7 +911,7 @@ function startBridge(options) {
     ws = client;
 
     client.on('open', () => {
-      backoffMs = 1000;
+      backoffMs = INITIAL_BACKOFF_MS;
       log(
         `Connected to ${wsUrl} as ${botId} -> forwarding to ${targetUrl}` +
         ` (deflate: ${client.deflateEnabled ? 'on' : 'off'})`

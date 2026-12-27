@@ -21,10 +21,11 @@ Tags:
 - **Not in compliance checks:** The Compliance Suite and Pipeline Tester have no reserve.
 - See [Competition Rules § 2](./docs/rules-and-governance.md#reserve-time) and Spec § 3.7.
 
-### `[Protocol]` `nextsuit-bridge.cjs` Waits Longer for a Slow Local Bot — *Opt-In via Download*
-> **Action required for existing bots:** **None**, but download the current bridge to use the full reserve second.
+### `[Protocol]` `nextsuit-bridge.cjs` Waits Longer for a Slow Local Bot & Reconnects Faster — *Opt-In via Download*
+> **Action required for existing bots:** **None**, but download the current bridge to get both changes.
 
 - The bridge now waits `1,300 ms` past the advertised deadline for the local bot, up from `300 ms`. Older copies are still covered for network lag.
+- After a dropped connection the bridge first retries after about `250–375 ms`, instead of `1 s`, then backs off up to `15 s`. Short drops now recover well inside the Arena's `4,000 ms` reconnect grace.
 
 ---
 
