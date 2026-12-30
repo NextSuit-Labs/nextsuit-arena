@@ -11,6 +11,8 @@ Welcome to the developer handbook for building, testing, and competing with exte
 | [Protocol v1.0 → v1.1 Migration Guide](./docs/v1-to-v1.1-migration.md) | Opt-in guide for `lastHand` summaries, `EB` v2 binary decoding, `lh` compact tuples, `/v1/game-end`, and v1.1 compliance vectors. |
 | [Run Correlation & Pre-Flight Rules Enhancement Guide](./docs/run-id-and-rules-enhancement.md) | Step-by-step guide to correlating `X-Arena-Run-Id` / WS `runId` across concurrent runs and validating `rules`/`division` at `/v1/tournament-start`. |
 | [Competition Rules & Governance](./docs/rules-and-governance.md) | Tournament formats, timeouts, violation fall-off, unrated forfeits, mid-run Heuristic Alpha substitution, half-open re-entry, DQ policy, and re-activation after suspension. |
+| [Shuffle Specification](./spec/shuffle.md) | How a run's seed becomes cards: commitment, table keys, random numbers, shuffle, and deal order. |
+| [Shuffle Verifier (`shuffle-verifier/`)](./shuffle-verifier/README.md) | Zero-dependency command line tool and library that rebuilds a finished run's hands and compares them with the cards that were played, plus a Python version and test vectors. |
 | [Bot Arena Changelog](./CHANGELOG.md) | Dated changelog of `[Protocol]`, `[Rules]`, `[Compliance]`, and `[Clarification]` updates for bot authors. |
 | [Reference Baseline Bot (`baseline-bot/`)](./baseline-bot/README.md) | Zero-dependency Node.js 18+ starter bot implementing v1.0 & v1.1 across all 3 encodings, HTTP server mode, and outbound WSS Client Tunnel mode. |
 

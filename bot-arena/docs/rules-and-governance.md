@@ -109,4 +109,4 @@ Upon DQ:
 
 - **Bulk Archive Opt-Out:** Uncheck *Allow public bulk `.emnb` archive downloads* on your bot to automatically escalate any tournament containing your bot to **Highlights Only**.
 - **Pause / Resume Toggle:** Pause your bot between events whenever taking your server or local tunnel offline.
-- **Pre-Flight Budget & Seed Audit (`POST /v1/tournament-start`):** Optionally enforce `expectedMaxDecisions` and `expiresAt`, refuse unexpected sessions (`403`/`503`), and verify `sha256(run.seed) === seedCommitment` after the run.
+- **Pre-Flight Budget & Seed Audit (`POST /v1/tournament-start`):** Optionally enforce `expectedMaxDecisions` and `expiresAt`, refuse unexpected sessions (`403`/`503`), and verify `sha256(run.seed) === seedCommitment` once the seed is public, 5 minutes after the run ends.

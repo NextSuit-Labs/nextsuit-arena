@@ -1,0 +1,48 @@
+{
+  "name": "nextsuit-shuffle-verifier",
+  "version": "1.0.0",
+  "description": "Zero-dependency verifier for NextSuit Arena shuffles: rebuilds every hand of a finished run from its seed.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./vectors.json": "./vectors.json"
+  },
+  "bin": {
+    "nextsuit-shuffle-verifier": "verify.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "verify.js",
+    "vectors.json",
+    "shuffle_verifier.py"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node test/self-test.js"
+  },
+  "keywords": [
+    "euchre",
+    "shuffle",
+    "commit-reveal",
+    "verifiable",
+    "bot-arena"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NextSuit-Labs/nextsuit-arena.git",
+    "directory": "bot-arena/shuffle-verifier"
+  },
+  "homepage": "https://github.com/NextSuit-Labs/nextsuit-arena#readme",
+  "bugs": {
+    "url": "https://github.com/NextSuit-Labs/nextsuit-arena/issues"
+  }
+}

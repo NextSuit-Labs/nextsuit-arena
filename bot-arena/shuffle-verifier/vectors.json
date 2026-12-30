@@ -1,0 +1,754 @@
+[
+  {
+    "seed": "seedns_00112233445566778899aabbccddeeff",
+    "commitment": "8bcd7e8ddc84f759cb67c4fd90d1b0046dd91994cc63bec6684b58434d40793a",
+    "table": "dup::0",
+    "index": 0,
+    "deals": [
+      {
+        "handNumber": 1,
+        "dealer": "N",
+        "hands": {
+          "N": ["Tc", "9s", "Qc", "Ts", "Kd"],
+          "E": ["9c", "Jd", "Qs", "Td", "Qh"],
+          "S": ["Jc", "Kh", "Kc", "Ad", "Ac"],
+          "W": ["9d", "Ks", "Js", "Qd", "Th"]
+        },
+        "upcard": "9h",
+        "kitty": ["Ah", "Jh", "As"]
+      },
+      {
+        "handNumber": 2,
+        "dealer": "E",
+        "hands": {
+          "N": ["Ac", "Qc", "9s", "Jh", "Qh"],
+          "E": ["Tc", "Th", "Ad", "Ts", "9h"],
+          "S": ["Ah", "Qs", "Ks", "Jd", "Td"],
+          "W": ["9d", "Jc", "Qd", "9c", "Kd"]
+        },
+        "upcard": "Js",
+        "kitty": ["Kh", "Kc", "As"]
+      },
+      {
+        "handNumber": 3,
+        "dealer": "S",
+        "hands": {
+          "N": ["Qs", "9s", "Qd", "Jh", "Qh"],
+          "E": ["Td", "Ks", "Kd", "Kh", "Th"],
+          "S": ["As", "Ad", "Jc", "Tc", "Ah"],
+          "W": ["Ts", "Jd", "9h", "9c", "Kc"]
+        },
+        "upcard": "Qc",
+        "kitty": ["Js", "Ac", "9d"]
+      },
+      {
+        "handNumber": 4,
+        "dealer": "W",
+        "hands": {
+          "N": ["Td", "Jd", "Tc", "Kh", "Th"],
+          "E": ["Qc", "Ks", "Ah", "Jh", "As"],
+          "S": ["Js", "9d", "Qd", "9h", "9c"],
+          "W": ["Qs", "Jc", "Ad", "9s", "Ac"]
+        },
+        "upcard": "Kc",
+        "kitty": ["Qh", "Kd", "Ts"]
+      },
+      {
+        "handNumber": 5,
+        "dealer": "N",
+        "hands": {
+          "N": ["Qd", "Ad", "9d", "Kc", "Jh"],
+          "E": ["Qh", "Kh", "Kd", "Ah", "Td"],
+          "S": ["Ts", "Qs", "9c", "Qc", "Th"],
+          "W": ["Jc", "As", "Js", "Ks", "Jd"]
+        },
+        "upcard": "9s",
+        "kitty": ["Ac", "Tc", "9h"]
+      },
+      {
+        "handNumber": 6,
+        "dealer": "E",
+        "hands": {
+          "N": ["9s", "9c", "Jc", "Kd", "Qh"],
+          "E": ["Jd", "Js", "Jh", "Th", "Tc"],
+          "S": ["Ac", "Qd", "Qc", "9h", "Kh"],
+          "W": ["As", "Qs", "Td", "Ts", "Kc"]
+        },
+        "upcard": "Ks",
+        "kitty": ["Ad", "Ah", "9d"]
+      },
+      {
+        "handNumber": 7,
+        "dealer": "S",
+        "hands": {
+          "N": ["Jh", "Ks", "Kd", "As", "Qd"],
+          "E": ["Qs", "Qc", "Jc", "Ah", "9h"],
+          "S": ["Th", "Ad", "9s", "Jd", "Kh"],
+          "W": ["Js", "Qh", "Ac", "Tc", "9d"]
+        },
+        "upcard": "Td",
+        "kitty": ["Kc", "Ts", "9c"]
+      },
+      {
+        "handNumber": 8,
+        "dealer": "W",
+        "hands": {
+          "N": ["Ad", "As", "Td", "Js", "Jc"],
+          "E": ["Jd", "9c", "Kd", "Qh", "Kc"],
+          "S": ["Qd", "Qs", "Tc", "Ah", "9h"],
+          "W": ["9s", "Ts", "9d", "Th", "Ks"]
+        },
+        "upcard": "Jh",
+        "kitty": ["Kh", "Qc", "Ac"]
+      }
+    ]
+  },
+  {
+    "seed": "seedns_00112233445566778899aabbccddeeff",
+    "commitment": "8bcd7e8ddc84f759cb67c4fd90d1b0046dd91994cc63bec6684b58434d40793a",
+    "table": "dup::1",
+    "index": 0,
+    "deals": [
+      {
+        "handNumber": 1,
+        "dealer": "N",
+        "hands": {
+          "N": ["9h", "Kc", "Qd", "9c", "Ad"],
+          "E": ["Qs", "Td", "Tc", "Th", "Qh"],
+          "S": ["9s", "Ts", "Qc", "Jd", "Ac"],
+          "W": ["Js", "As", "Kd", "Ks", "9d"]
+        },
+        "upcard": "Jh",
+        "kitty": ["Jc", "Kh", "Ah"]
+      },
+      {
+        "handNumber": 2,
+        "dealer": "E",
+        "hands": {
+          "N": ["9d", "Jd", "Td", "Jh", "Ad"],
+          "E": ["9c", "Ts", "Kc", "Tc", "Qc"],
+          "S": ["Qd", "Kd", "As", "Jc", "Js"],
+          "W": ["Qs", "Qh", "9s", "Kh", "Th"]
+        },
+        "upcard": "Ah",
+        "kitty": ["Ks", "9h", "Ac"]
+      }
+    ]
+  },
+  {
+    "seed": "seedns_0123456789abcdef0123456789abcdef",
+    "commitment": "d2a0e971ca1519adf278a1ff40a78dc67636a7a47920187173ae05e0115236ca",
+    "table": "prog::r2::t1",
+    "index": 2,
+    "deals": [
+      {
+        "handNumber": 1,
+        "dealer": "N",
+        "hands": {
+          "N": ["Ad", "9h", "Qc", "9d", "Jc"],
+          "E": ["Js", "Qd", "9s", "Jh", "Ah"],
+          "S": ["Th", "Ks", "As", "Td", "9c"],
+          "W": ["Qh", "Kc", "Tc", "Ts", "Jd"]
+        },
+        "upcard": "Kh",
+        "kitty": ["Kd", "Ac", "Qs"]
+      },
+      {
+        "handNumber": 2,
+        "dealer": "E",
+        "hands": {
+          "N": ["Ts", "Qc", "Qd", "Ad", "Th"],
+          "E": ["Ks", "Td", "9d", "Qs", "Kh"],
+          "S": ["Jc", "9s", "As", "Qh", "Ah"],
+          "W": ["9h", "Kc", "9c", "Ac", "Jh"]
+        },
+        "upcard": "Js",
+        "kitty": ["Jd", "Tc", "Kd"]
+      },
+      {
+        "handNumber": 3,
+        "dealer": "S",
+        "hands": {
+          "N": ["Th", "As", "Ac", "Jh", "Ah"],
+          "E": ["Qh", "Kh", "9h", "Qc", "Ks"],
+          "S": ["Qd", "9d", "9c", "Kd", "9s"],
+          "W": ["Td", "Tc", "Kc", "Ts", "Qs"]
+        },
+        "upcard": "Jc",
+        "kitty": ["Ad", "Js", "Jd"]
+      },
+      {
+        "handNumber": 4,
+        "dealer": "W",
+        "hands": {
+          "N": ["9h", "Kh", "Qc", "Ks", "Qh"],
+          "E": ["Jc", "Td", "Jh", "Ts", "9d"],
+          "S": ["Js", "Jd", "Qs", "As", "9c"],
+          "W": ["Kc", "Ac", "Qd", "Ad", "Kd"]
+        },
+        "upcard": "Th",
+        "kitty": ["9s", "Tc", "Ah"]
+      },
+      {
+        "handNumber": 5,
+        "dealer": "N",
+        "hands": {
+          "N": ["Ks", "Js", "Qs", "Kd", "Jd"],
+          "E": ["9c", "Th", "As", "Ah", "Qc"],
+          "S": ["Ac", "Tc", "Jc", "9h", "Kc"],
+          "W": ["Qh", "Ts", "9d", "9s", "Ad"]
+        },
+        "upcard": "Qd",
+        "kitty": ["Td", "Jh", "Kh"]
+      },
+      {
+        "handNumber": 6,
+        "dealer": "E",
+        "hands": {
+          "N": ["Qh", "Td", "Jd", "Jc", "Ad"],
+          "E": ["Ac", "Th", "9c", "Ks", "As"],
+          "S": ["Qs", "9h", "Tc", "9d", "9s"],
+          "W": ["Kh", "Qd", "Ah", "Js", "Kc"]
+        },
+        "upcard": "Ts",
+        "kitty": ["Kd", "Qc", "Jh"]
+      },
+      {
+        "handNumber": 7,
+        "dealer": "S",
+        "hands": {
+          "N": ["Jc", "Kh", "Jd", "Ts", "Th"],
+          "E": ["Qc", "Qh", "Qs", "9d", "9c"],
+          "S": ["Ks", "Tc", "Ac", "Qd", "Kc"],
+          "W": ["9s", "Kd", "As", "Td", "Ad"]
+        },
+        "upcard": "Js",
+        "kitty": ["Ah", "Jh", "9h"]
+      },
+      {
+        "handNumber": 8,
+        "dealer": "W",
+        "hands": {
+          "N": ["Ts", "9d", "Jc", "Qs", "Ad"],
+          "E": ["Ac", "Kh", "Qh", "Kd", "Js"],
+          "S": ["Kc", "Jh", "As", "Qd", "Th"],
+          "W": ["9c", "Ah", "Qc", "Jd", "Tc"]
+        },
+        "upcard": "9s",
+        "kitty": ["Td", "Ks", "9h"]
+      }
+    ]
+  },
+  {
+    "seed": "seedns_0123456789abcdef0123456789abcdef",
+    "commitment": "d2a0e971ca1519adf278a1ff40a78dc67636a7a47920187173ae05e0115236ca",
+    "table": "rr::pod2::b1",
+    "index": 2,
+    "deals": [
+      {
+        "handNumber": 1,
+        "dealer": "N",
+        "hands": {
+          "N": ["Qs", "Jh", "Qc", "Ad", "9s"],
+          "E": ["9c", "Qh", "Tc", "Jd", "9h"],
+          "S": ["9d", "Kh", "Kd", "Ts", "Qd"],
+          "W": ["As", "Js", "Ah", "Ac", "Td"]
+        },
+        "upcard": "Ks",
+        "kitty": ["Th", "Jc", "Kc"]
+      },
+      {
+        "handNumber": 2,
+        "dealer": "E",
+        "hands": {
+          "N": ["Ah", "Kd", "9s", "As", "Tc"],
+          "E": ["Td", "Th", "Kh", "Kc", "9d"],
+          "S": ["Ad", "Ts", "Jd", "9c", "Qd"],
+          "W": ["Js", "9h", "Qh", "Ac", "Qc"]
+        },
+        "upcard": "Qs",
+        "kitty": ["Ks", "Jh", "Jc"]
+      },
+      {
+        "handNumber": 3,
+        "dealer": "S",
+        "hands": {
+          "N": ["Jc", "Ks", "Jd", "Qd", "Ad"],
+          "E": ["Jh", "Qs", "Kh", "As", "Th"],
+          "S": ["9d", "Ts", "Kc", "Kd", "Qc"],
+          "W": ["Ac", "9h", "Qh", "Ah", "Td"]
+        },
+        "upcard": "Tc",
+        "kitty": ["9s", "Js", "9c"]
+      },
+      {
+        "handNumber": 4,
+        "dealer": "W",
+        "hands": {
+          "N": ["Qs", "Ts", "Qh", "As", "9s"],
+          "E": ["Td", "Kh", "Jh", "Th", "Qd"],
+          "S": ["Ac", "Jc", "Ks", "9d", "Tc"],
+          "W": ["Js", "9h", "Kd", "Jd", "Ah"]
+        },
+        "upcard": "Kc",
+        "kitty": ["Qc", "9c", "Ad"]
+      },
+      {
+        "handNumber": 5,
+        "dealer": "N",
+        "hands": {
+          "N": ["Jc", "Ah", "Jd", "Qh", "9h"],
+          "E": ["Ks", "As", "Qs", "Td", "Th"],
+          "S": ["Kc", "Kh", "Ac", "Kd", "9d"],
+          "W": ["Tc", "Qd", "9c", "Ts", "9s"]
+        },
+        "upcard": "Js",
+        "kitty": ["Jh", "Qc", "Ad"]
+      },
+      {
+        "handNumber": 6,
+        "dealer": "E",
+        "hands": {
+          "N": ["9d", "Qh", "Jd", "Jh", "9s"],
+          "E": ["Td", "Th", "Ks", "Qc", "Tc"],
+          "S": ["Ac", "Kc", "Qs", "Ah", "Js"],
+          "W": ["Kh", "9h", "Kd", "Ts", "9c"]
+        },
+        "upcard": "Jc",
+        "kitty": ["As", "Qd", "Ad"]
+      },
+      {
+        "handNumber": 7,
+        "dealer": "S",
+        "hands": {
+          "N": ["Jh", "Ad", "As", "Kd", "Th"],
+          "E": ["Qh", "9h", "Qc", "Js", "Ac"],
+          "S": ["Qs", "9c", "9d", "Jd", "Tc"],
+          "W": ["Jc", "Ks", "Kc", "Ah", "Kh"]
+        },
+        "upcard": "Qd",
+        "kitty": ["Td", "9s", "Ts"]
+      },
+      {
+        "handNumber": 8,
+        "dealer": "W",
+        "hands": {
+          "N": ["Tc", "Jh", "9d", "9h", "Th"],
+          "E": ["Ah", "Qd", "Jc", "9c", "Ks"],
+          "S": ["Qh", "9s", "As", "Js", "Ad"],
+          "W": ["Kc", "Qc", "Kd", "Qs", "Jd"]
+        },
+        "upcard": "Ac",
+        "kitty": ["Ts", "Kh", "Td"]
+      },
+      {
+        "handNumber": 9,
+        "dealer": "N",
+        "hands": {
+          "N": ["Th", "Tc", "Qh", "Kc", "Qs"],
+          "E": ["Ks", "Ah", "Jd", "Ac", "Td"],
+          "S": ["Jh", "As", "Jc", "Ad", "9h"],
+          "W": ["Kd", "Qd", "Js", "9c", "Ts"]
+        },
+        "upcard": "9s",
+        "kitty": ["Qc", "Kh", "9d"]
+      },
+      {
+        "handNumber": 10,
+        "dealer": "E",
+        "hands": {
+          "N": ["9d", "Ac", "Kc", "Th", "Qh"],
+          "E": ["Jc", "Ah", "Qs", "9s", "Td"],
+          "S": ["Jh", "Kd", "Ts", "Tc", "As"],
+          "W": ["Kh", "Ks", "Jd", "Qc", "Ad"]
+        },
+        "upcard": "9h",
+        "kitty": ["Qd", "9c", "Js"]
+      },
+      {
+        "handNumber": 11,
+        "dealer": "S",
+        "hands": {
+          "N": ["Js", "Kd", "Ks", "Qh", "Kh"],
+          "E": ["Tc", "Qd", "Qc", "As", "Jh"],
+          "S": ["Ac", "Ts", "Jc", "Ad", "Td"],
+          "W": ["9c", "9s", "Jd", "Ah", "Qs"]
+        },
+        "upcard": "9h",
+        "kitty": ["Kc", "9d", "Th"]
+      },
+      {
+        "handNumber": 12,
+        "dealer": "W",
+        "hands": {
+          "N": ["9c", "Ad", "Ts", "Qc", "As"],
+          "E": ["Jc", "Td", "9s", "Ks", "Kh"],
+          "S": ["Kc", "Ah", "Ac", "Js", "Qd"],
+          "W": ["Th", "Jh", "Tc", "Qs", "9h"]
+        },
+        "upcard": "Jd",
+        "kitty": ["Kd", "9d", "Qh"]
+      }
+    ]
+  },
+  {
+    "seed": "seedns_ffffffffffffffffffffffffffffffff",
+    "commitment": "5df0631256522c5b963364b1519564e207424d3e8888c5a4aed4697b0cbd5c09",
+    "table": "s1_p0::g0",
+    "index": 1,
+    "deals": [
+      {
+        "handNumber": 1,
+        "dealer": "N",
+        "hands": {
+          "N": ["9c", "Kd", "Th", "9d", "Qh"],
+          "E": ["Qc", "Ks", "Ac", "Td", "Qs"],
+          "S": ["Kc", "Jc", "Ad", "9s", "Tc"],
+          "W": ["9h", "Jh", "Js", "Jd", "Qd"]
+        },
+        "upcard": "Ah",
+        "kitty": ["Ts", "As", "Kh"]
+      },
+      {
+        "handNumber": 2,
+        "dealer": "E",
+        "hands": {
+          "N": ["9s", "Th", "Kc", "Tc", "Js"],
+          "E": ["Qs", "9d", "Ks", "Ts", "As"],
+          "S": ["Ac", "Td", "Kd", "Kh", "9h"],
+          "W": ["Jd", "Qc", "Qd", "Jc", "Ah"]
+        },
+        "upcard": "Jh",
+        "kitty": ["Qh", "Ad", "9c"]
+      },
+      {
+        "handNumber": 3,
+        "dealer": "S",
+        "hands": {
+          "N": ["Jd", "Kd", "9s", "Qs", "Ts"],
+          "E": ["Kh", "9h", "9d", "Jc", "Ad"],
+          "S": ["As", "Ks", "Ac", "Qh", "Jh"],
+          "W": ["Qd", "Kc", "Ah", "9c", "Qc"]
+        },
+        "upcard": "Td",
+        "kitty": ["Th", "Tc", "Js"]
+      },
+      {
+        "handNumber": 4,
+        "dealer": "W",
+        "hands": {
+          "N": ["9d", "Jh", "Kh", "Tc", "Th"],
+          "E": ["Jd", "Td", "9c", "9s", "Ac"],
+          "S": ["Jc", "Qh", "Ad", "9h", "Ah"],
+          "W": ["Kc", "As", "Qc", "Ts", "Qs"]
+        },
+        "upcard": "Qd",
+        "kitty": ["Js", "Ks", "Kd"]
+      },
+      {
+        "handNumber": 5,
+        "dealer": "N",
+        "hands": {
+          "N": ["Jc", "Ah", "Tc", "As", "Ks"],
+          "E": ["Qc", "Kc", "9c", "Td", "Kd"],
+          "S": ["Th", "Ac", "Qs", "9s", "Ts"],
+          "W": ["9h", "Qd", "Kh", "Jh", "Qh"]
+        },
+        "upcard": "9d",
+        "kitty": ["Ad", "Jd", "Js"]
+      },
+      {
+        "handNumber": 6,
+        "dealer": "E",
+        "hands": {
+          "N": ["Ad", "Jd", "Kc", "Jh", "Qd"],
+          "E": ["9c", "Qh", "Js", "Ac", "Th"],
+          "S": ["Ks", "Tc", "As", "Kd", "9s"],
+          "W": ["Jc", "Ts", "9d", "9h", "Qc"]
+        },
+        "upcard": "Qs",
+        "kitty": ["Td", "Ah", "Kh"]
+      },
+      {
+        "handNumber": 7,
+        "dealer": "S",
+        "hands": {
+          "N": ["Qh", "Jd", "As", "Ac", "Qs"],
+          "E": ["Jc", "Ts", "9h", "Tc", "9s"],
+          "S": ["Ah", "Kc", "Qd", "Kd", "9c"],
+          "W": ["Qc", "Kh", "9d", "Js", "Td"]
+        },
+        "upcard": "Th",
+        "kitty": ["Ks", "Jh", "Ad"]
+      },
+      {
+        "handNumber": 8,
+        "dealer": "W",
+        "hands": {
+          "N": ["Tc", "As", "Kc", "Td", "Jh"],
+          "E": ["9d", "Ac", "Qs", "Th", "9s"],
+          "S": ["Ks", "9c", "Kd", "9h", "Kh"],
+          "W": ["Jd", "Qh", "Qc", "Jc", "Qd"]
+        },
+        "upcard": "Ah",
+        "kitty": ["Ad", "Js", "Ts"]
+      },
+      {
+        "handNumber": 9,
+        "dealer": "N",
+        "hands": {
+          "N": ["9s", "Ad", "Ah", "Jh", "Ks"],
+          "E": ["Th", "9h", "9c", "Ts", "Kh"],
+          "S": ["Qc", "Qd", "Qh", "Ac", "Kd"],
+          "W": ["Kc", "Td", "Jc", "As", "Qs"]
+        },
+        "upcard": "Jd",
+        "kitty": ["9d", "Js", "Tc"]
+      },
+      {
+        "handNumber": 10,
+        "dealer": "E",
+        "hands": {
+          "N": ["9h", "Kd", "Ah", "Td", "Qs"],
+          "E": ["Ac", "Tc", "Th", "Ad", "Jd"],
+          "S": ["9s", "Ts", "9d", "Jc", "Qh"],
+          "W": ["Ks", "Qd", "9c", "Kc", "Kh"]
+        },
+        "upcard": "As",
+        "kitty": ["Jh", "Js", "Qc"]
+      },
+      {
+        "handNumber": 11,
+        "dealer": "S",
+        "hands": {
+          "N": ["Ad", "Tc", "Jc", "Ac", "Jh"],
+          "E": ["9d", "Qd", "Ks", "Kd", "Kc"],
+          "S": ["Th", "9h", "Qc", "Ah", "Td"],
+          "W": ["As", "9s", "Jd", "Ts", "Kh"]
+        },
+        "upcard": "Js",
+        "kitty": ["9c", "Qs", "Qh"]
+      },
+      {
+        "handNumber": 12,
+        "dealer": "W",
+        "hands": {
+          "N": ["Ks", "Tc", "Jd", "9h", "Ad"],
+          "E": ["Td", "Th", "Js", "9c", "As"],
+          "S": ["Ah", "9d", "Qd", "Kd", "Jh"],
+          "W": ["Kh", "9s", "Kc", "Ts", "Jc"]
+        },
+        "upcard": "Ac",
+        "kitty": ["Qc", "Qh", "Qs"]
+      }
+    ]
+  },
+  {
+    "seed": "seed2_00112233445566778899aabbccddeeff",
+    "commitment": "71873f221dac895a9a3766d622ada43f03918140b4b629cc5549b0efaa091577",
+    "table": "dup::0",
+    "index": 0,
+    "deals": [
+      {
+        "handNumber": 1,
+        "dealer": "N",
+        "hands": {
+          "N": ["Jh", "As", "Qc", "Js", "Qs"],
+          "E": ["Td", "Kh", "9s", "Qd", "Tc"],
+          "S": ["Ad", "Kc", "Ac", "Jd", "Jc"],
+          "W": ["Ah", "9d", "Qh", "Ks", "9h"]
+        },
+        "upcard": "Kd",
+        "kitty": ["Ts", "Th", "9c"]
+      },
+      {
+        "handNumber": 2,
+        "dealer": "E",
+        "hands": {
+          "N": ["Th", "Td", "Kc", "Ad", "Kh"],
+          "E": ["Ah", "Kd", "Jh", "9s", "Tc"],
+          "S": ["Ts", "Ac", "9h", "9d", "Qc"],
+          "W": ["Qh", "Jd", "As", "Js", "9c"]
+        },
+        "upcard": "Qd",
+        "kitty": ["Ks", "Jc", "Qs"]
+      },
+      {
+        "handNumber": 3,
+        "dealer": "S",
+        "hands": {
+          "N": ["Tc", "Ad", "9s", "9d", "Ks"],
+          "E": ["Ah", "Kh", "9c", "Kd", "As"],
+          "S": ["Jc", "Ac", "Qd", "Jd", "Jh"],
+          "W": ["Td", "Ts", "Qc", "Th", "Qs"]
+        },
+        "upcard": "Kc",
+        "kitty": ["Js", "9h", "Qh"]
+      },
+      {
+        "handNumber": 4,
+        "dealer": "W",
+        "hands": {
+          "N": ["Ah", "Kh", "As", "Ac", "Qs"],
+          "E": ["Qc", "Kd", "9c", "Ts", "Ad"],
+          "S": ["Jd", "Kc", "9h", "Th", "Ks"],
+          "W": ["9d", "Jc", "Qd", "Jh", "Js"]
+        },
+        "upcard": "9s",
+        "kitty": ["Qh", "Tc", "Td"]
+      },
+      {
+        "handNumber": 5,
+        "dealer": "N",
+        "hands": {
+          "N": ["Jc", "Qd", "Ts", "9d", "9c"],
+          "E": ["Ks", "Kc", "Jd", "Ad", "Js"],
+          "S": ["Th", "Qh", "Jh", "9s", "Kd"],
+          "W": ["9h", "Ac", "Ah", "Td", "Qs"]
+        },
+        "upcard": "Kh",
+        "kitty": ["Tc", "Qc", "As"]
+      },
+      {
+        "handNumber": 6,
+        "dealer": "E",
+        "hands": {
+          "N": ["9d", "Tc", "Qh", "Ah", "Qs"],
+          "E": ["Kh", "9h", "Ad", "Jh", "Jd"],
+          "S": ["Ac", "Qc", "Jc", "Qd", "Js"],
+          "W": ["9s", "Ts", "Ks", "Kd", "Kc"]
+        },
+        "upcard": "Td",
+        "kitty": ["Th", "As", "9c"]
+      },
+      {
+        "handNumber": 7,
+        "dealer": "S",
+        "hands": {
+          "N": ["9h", "Jc", "Kc", "Qc", "Jd"],
+          "E": ["Kh", "Jh", "Ad", "Kd", "Ah"],
+          "S": ["Tc", "Qs", "Ac", "Js", "Td"],
+          "W": ["9c", "Ks", "Th", "9s", "Qh"]
+        },
+        "upcard": "As",
+        "kitty": ["Qd", "Ts", "9d"]
+      },
+      {
+        "handNumber": 8,
+        "dealer": "W",
+        "hands": {
+          "N": ["Kd", "9d", "Ad", "As", "Tc"],
+          "E": ["9c", "Jh", "Kh", "Js", "9h"],
+          "S": ["Ac", "Qh", "Th", "Kc", "Ah"],
+          "W": ["Qs", "Ks", "9s", "Qc", "Jc"]
+        },
+        "upcard": "Td",
+        "kitty": ["Qd", "Ts", "Jd"]
+      }
+    ]
+  },
+  {
+    "seed": "seed2_0123456789abcdef0123456789abcdef",
+    "commitment": "d4e8b6f8d09bdd5969e1d6037af1fe91f2b5df9a234d035264d61545e3358f48",
+    "table": "rr::pod2::b1",
+    "index": 2,
+    "deals": [
+      {
+        "handNumber": 1,
+        "dealer": "N",
+        "hands": {
+          "N": ["As", "Qh", "Jh", "Ac", "Ks"],
+          "E": ["Tc", "Jd", "Qs", "Th", "9s"],
+          "S": ["9d", "Qc", "Js", "Ad", "Kc"],
+          "W": ["Ah", "Jc", "9c", "Kd", "Td"]
+        },
+        "upcard": "Qd",
+        "kitty": ["9h", "Kh", "Ts"]
+      },
+      {
+        "handNumber": 2,
+        "dealer": "E",
+        "hands": {
+          "N": ["Kh", "Td", "Jh", "Ac", "As"],
+          "E": ["9h", "Qh", "9c", "9d", "Kd"],
+          "S": ["Jd", "Jc", "Qs", "Kc", "Ks"],
+          "W": ["Js", "9s", "Ts", "Ad", "Ah"]
+        },
+        "upcard": "Qd",
+        "kitty": ["Tc", "Qc", "Th"]
+      },
+      {
+        "handNumber": 3,
+        "dealer": "S",
+        "hands": {
+          "N": ["9s", "Qc", "Js", "Kd", "Th"],
+          "E": ["Td", "Ks", "9c", "Ad", "Qd"],
+          "S": ["Qs", "Kc", "Kh", "9d", "Qh"],
+          "W": ["Ah", "Jd", "Ac", "Jh", "As"]
+        },
+        "upcard": "Ts",
+        "kitty": ["Tc", "9h", "Jc"]
+      },
+      {
+        "handNumber": 4,
+        "dealer": "W",
+        "hands": {
+          "N": ["Jd", "Kc", "Kd", "Qc", "Ad"],
+          "E": ["9d", "9c", "Ac", "Ks", "Jh"],
+          "S": ["Jc", "Ts", "Kh", "Th", "Qh"],
+          "W": ["Ah", "9s", "Qd", "Tc", "Qs"]
+        },
+        "upcard": "Js",
+        "kitty": ["9h", "Td", "As"]
+      },
+      {
+        "handNumber": 5,
+        "dealer": "N",
+        "hands": {
+          "N": ["Js", "Qc", "Qd", "Ks", "As"],
+          "E": ["Jc", "Jh", "9h", "Ad", "9d"],
+          "S": ["Qh", "Ts", "Td", "Ah", "9c"],
+          "W": ["Qs", "Jd", "9s", "Ac", "Kc"]
+        },
+        "upcard": "Kh",
+        "kitty": ["Tc", "Kd", "Th"]
+      },
+      {
+        "handNumber": 6,
+        "dealer": "E",
+        "hands": {
+          "N": ["As", "Ts", "Js", "Ks", "Jh"],
+          "E": ["Kc", "Jd", "Tc", "Th", "Jc"],
+          "S": ["Qd", "Qc", "Qh", "9s", "Ac"],
+          "W": ["Kh", "9h", "Ad", "9c", "Qs"]
+        },
+        "upcard": "Kd",
+        "kitty": ["Ah", "9d", "Td"]
+      },
+      {
+        "handNumber": 7,
+        "dealer": "S",
+        "hands": {
+          "N": ["Qh", "Js", "Td", "Kd", "Jc"],
+          "E": ["Qd", "9h", "Kc", "Jd", "Kh"],
+          "S": ["9s", "Ks", "Ah", "Qc", "As"],
+          "W": ["Ac", "Th", "9d", "9c", "Qs"]
+        },
+        "upcard": "Ts",
+        "kitty": ["Ad", "Tc", "Jh"]
+      },
+      {
+        "handNumber": 8,
+        "dealer": "W",
+        "hands": {
+          "N": ["Ah", "Jd", "9h", "Qc", "Ts"],
+          "E": ["Th", "Js", "Qh", "Kc", "Ad"],
+          "S": ["Ks", "As", "Td", "9s", "9d"],
+          "W": ["9c", "Kh", "Jc", "Ac", "Tc"]
+        },
+        "upcard": "Jh",
+        "kitty": ["Kd", "Qd", "Qs"]
+      }
+    ]
+  }
+]
